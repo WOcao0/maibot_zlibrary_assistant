@@ -13,11 +13,11 @@
 
 ## 安装
 
-1. 把本目录 `omsociety_zlibrary_assistant`（或改名后的插件目录）整体放进 MaiBot 的 `plugins/` 目录：
+1. 把本目录 `maibot_zlibrary_assistant`（或改名后的插件目录）整体放进 MaiBot 的 `plugins/` 目录：
 
    ```
    plugins/
-   └── omsociety_zlibrary_assistant/
+   └── maibot_zlibrary_assistant/
        ├── _manifest.json
        ├── __init__.py
        ├── plugin.py
@@ -94,6 +94,10 @@ LLM 工具（模型可在对话中自动判断调用）：
   `data/plugins/com.omsociety.zlibrary-assistant/books/` 并在消息里给出本地路径，可自行取用
 - **提示「未配置账号」**：搜索部分域名允许匿名，但下载必须配至少一个账号
 
-## 致谢
+## 致谢与许可
 
-原插件：[OMSociety/astrbot_plugin_zlibrary_assistant](https://github.com/OMSociety/astrbot_plugin_zlibrary_assistant)（MIT）
+- 原插件：[OMSociety/astrbot_plugin_zlibrary_assistant](https://github.com/OMSociety/astrbot_plugin_zlibrary_assistant)（MIT）
+- 实现参考：[bipinkrish/Zlibrary-API](https://github.com/bipinkrish/Zlibrary-API)（MIT）
+- 本移植版：[WOcao0/maibot_zlibrary_assistant](https://github.com/WOcao0/maibot_zlibrary_assistant)
+
+**许可证：MIT**（见 `LICENSE`）。原作品版权归 OMSociety 所有；本移植版依 MIT 协议分发。
