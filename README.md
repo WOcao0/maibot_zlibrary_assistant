@@ -26,11 +26,11 @@
        └── requirements.txt
    ```
 
-2. 依赖已在 manifest 的 `dependencies` 中声明（`aiohttp` / `aiohttp-socks` / `aiofiles` / `Pillow`），
+2. 依赖已在 manifest 的 `dependencies` 中声明（`aiohttp` / `aiohttp-socks` / `Pillow`），
    MaiBot 加载插件时会自动安装；若自动安装失败，可手动进入 MaiBot 的 Python 环境执行：
 
    ```bash
-   pip install aiohttp aiohttp-socks aiofiles Pillow
+   pip install aiohttp aiohttp-socks Pillow
    ```
 
 3. 重启 MaiBot（或从 WebUI 重新加载插件），首次加载会自动生成 `config.toml`。
@@ -49,6 +49,7 @@ domain = "z-library.sk"
 proxy = ""
 max_download_mb = 80
 search_limit = 5
+download_timeout_s = 600
 
 [[zlib.accounts]]
 name = "account1"
@@ -71,6 +72,8 @@ remix_userkey = ""
 - `proxy`：HTTP/SOCKS 代理；onion 必须填 `socks5://…`
 - `max_download_mb`：单文件体积上限（1–512 MiB）
 - `search_limit`：搜索默认返回条数（1–8）
+- `download_timeout_s`：单文件下载超时秒数（30–840，默认 600；工具整体超时 900 秒）
+- 配 `proxy` 时代理分支不做对端 IP 核验，SSRF 防护依赖 URL 预校验与代理自身行为
 
 ## 命令
 
@@ -91,7 +94,7 @@ LLM 工具（模型可在对话中自动判断调用）：
 - **搜索成功但封面空白**：封面 CDN 偶发 513，插件会自动降级为渐变占位，不影响搜索与下载
 - **卡片图不出现（只有文字）**：可能是 MaiBot 的 HTML 渲染服务（`render.html2png`）不可用，插件会自动降级为纯文本列表，功能不受影响
 - **下载后没有文件发到聊天**：聊天「文件服务」不可用时，插件会把文件保存到
-  `data/plugins/com.omsociety.zlibrary-assistant/books/` 并在消息里给出本地路径，可自行取用
+  `data/plugins/com.wocao0.zlibrary-assistant/books/` 并在消息里给出本地路径，可自行取用
 - **提示「未配置账号」**：搜索部分域名允许匿名，但下载必须配至少一个账号
 
 ## 致谢与许可

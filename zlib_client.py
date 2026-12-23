@@ -309,6 +309,7 @@ class ZlibClient:
         domain: str = "z-library.sk",
         proxy: str = "",
         timeout: float = 30.0,
+        download_timeout: float = 600.0,
         max_download_mb: int = 80,
         data_dir: str = "",
     ):
@@ -327,6 +328,7 @@ class ZlibClient:
         if self.is_onion and not self._socks_proxy:
             raise ValueError(".onion 地址必须配置 SOCKS 代理，例如 socks5://tor:9050")
         self.timeout = timeout
+        self.download_timeout = download_timeout
         self.max_download_bytes = max(1, min(int(max_download_mb), 512)) * 1024 * 1024
         self.pool: list[Account] = []
         for acc in accounts:
@@ -974,7 +976,7 @@ class ZlibClient:
         dl, filename, _ext = await self.get_download_link(account, book)
 
         # 下载直链由 API 返回（第三方内容），同样经 _guarded_get 做 SSRF 校验
-        resp, err = await self._guarded_get(dl, timeout_total=self.timeout)
+        resp, err = await self._guarded_get(dl, timeout_total=self.download_timeout)
         if resp is None:
             raise ZlibError(
                 "network_error", "下载失败（网络异常或链接未通过安全校验）", err

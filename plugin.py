@@ -95,6 +95,12 @@ class ZlibSectionConfig(PluginConfigBase):
     search_limit: int = Field(
         default=5, ge=1, le=8, description="搜索默认返回条数（1-8）"
     )
+    download_timeout_s: int = Field(
+        default=600,
+        ge=30,
+        le=840,
+        description="单文件下载超时（秒，30-840，需小于工具 900 秒超时）",
+    )
 
 
 class ZLibraryConfig(PluginConfigBase):
@@ -262,6 +268,7 @@ class ZLibraryAssistantPlugin(MaiBotPlugin):
                 domain=cfg.domain or "z-library.sk",
                 proxy=cfg.proxy or "",
                 max_download_mb=int(cfg.max_download_mb or 80),
+                download_timeout=float(cfg.download_timeout_s or 600),
                 data_dir=str(self.ctx.paths.data_dir),
             )
         except ValueError as e:
